@@ -45,7 +45,6 @@ button{font:inherit;cursor:pointer}
 .badge svg{flex:none}
 .hero h1{font-size:clamp(32px,5vw,48px);margin-top:8px}
 .hero p{margin:8px 0 0;color:#c9d7e8;max-width:46ch}
-.sair{margin-left:6px;background:none;border:1.5px solid #ffffff55;color:#fff;border-radius:20px;padding:3px 12px;font-size:14px;min-height:32px}
 .hero .sync{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:#fff;background:#ffffff1f;border-radius:20px;padding:4px 12px}
 .plate{background:#fff;color:var(--navy);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;box-shadow:0 10px 30px #0006}
 .plate .n{font:700 clamp(56px,9vw,84px)/.9 "Barlow Condensed",sans-serif;grid-row:span 2;color:var(--acc)}
@@ -60,8 +59,7 @@ button{font:inherit;cursor:pointer}
   <div>
    <span class="badge"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#0f9e93"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg>Edital nº 01/2026 · Banca IDIB</span>
    <h1>Guarda Civil Municipal de Angra dos Reis</h1>
-   <p class="sync" id="sync">Carregando…</p> <button class="sair" id="btnSair" hidden>Sair</button>
-   <p>Atualizações do concurso, toda a matéria do edital, provas simuladas geradas na hora e seu ranking de evolução.</p>
+      <p>Toda a matéria do edital e provas simuladas no formato oficial, com correção na hora. Funciona sem internet e salva tudo no seu celular.</p>
   </div>
   <div class="plate" aria-live="polite">
    <div class="n" id="dias">--</div>
@@ -99,55 +97,12 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .mt{margin-top:16px}
 </style>
 <nav class="tabs" aria-label="Seções"><div class="wrap">
- <a href="#atualizacoes">Atualizações</a><a href="#estudo">Estudo</a><a href="#simulados">Simulados</a><a href="#ranking">Ranking</a>
+ <a href="#estudo">Estudo</a><a href="#simulados">Simulados</a>
 </div></nav>
 
 <main class="wrap">
 
-<section class="view" id="v-atualizacoes">
- <div class="g2">
-  <div class="card">
-   <h2>Novidades do concurso</h2>
-   <p class="mut sm" id="newsInfo">Verificado todo dia de manhã.</p>
-   <ul class="news" id="news"></ul>
-  </div>
-  <div class="card plan">
-   <h2>Plano de hoje</h2>
-   <p class="mut sm" id="planTxt">—</p>
-   <ol id="plan"></ol>
-   <button class="btn acc" data-gera="banco">Gerar uma prova agora</button>
-  </div>
-  <div class="card">
-   <h2>Cronograma oficial</h2>
-   <p class="mut sm">Anexo V do edital. As datas podem mudar por retificação; confira no site do IDIB.</p>
-   <ul class="tl" id="crono"></ul>
-  </div>
-  <div>
-   <div class="card">
-    <h2>Como é a prova</h2>
-    <table><thead><tr><th>Matéria</th><th class="n">Questões</th><th class="n">Pontos</th></tr></thead><tbody>
-     <tr><td>Língua Portuguesa</td><td class="n">10</td><td class="n">10</td></tr>
-     <tr><td>Raciocínio Lógico-Matemático</td><td class="n">5</td><td class="n">5</td></tr>
-     <tr><td>Direito Administrativo e Constitucional</td><td class="n">20</td><td class="n">20</td></tr>
-     <tr><td>Informática</td><td class="n">5</td><td class="n">5</td></tr>
-     <tr><td>Conhecimentos Específicos (peso 2)</td><td class="n">20</td><td class="n">40</td></tr>
-     <tr><th>Total</th><th class="n">60</th><th class="n">80</th></tr>
-    </tbody></table>
-    <p class="sm">Para passar: no mínimo 40 pontos, ao menos 1 ponto em cada matéria geral e 2 pontos nos Específicos. Redação de 20 a 30 linhas vale 30 pontos (mínimo 15). Alternativas de A a E. Duração: 5 horas.</p>
-   </div>
-   <div class="card mt">
-    <h2>Teste físico (TAF)</h2>
-    <table><thead><tr><th>Prova</th><th>Masculino</th><th>Feminino</th></tr></thead><tbody>
-     <tr><td>Barra fixa</td><td>6 repetições</td><td>30 s estática</td></tr>
-     <tr><td>Corrida 50 m</td><td>até 10 s</td><td>até 12 s</td></tr>
-     <tr><td>Corrida 12 min</td><td>2.400 m</td><td>2.200 m</td></tr>
-     <tr><td>Natação 25 m</td><td>até 2 min</td><td>até 2 min 20 s</td></tr>
-    </tbody></table>
-    <p class="sm">Depois vêm a inspeção de saúde, a avaliação psicológica, a investigação social e o curso de formação (mínimo de 524 h). Salário: R$ 3.872,27 + 30% de periculosidade. <a href="https://www.idib.org.br" style="color:var(--sea)">Site do IDIB</a></p>
-   </div>
-  </div>
- </div>
-</section>
+
 
 <style>
 .prog{display:grid;gap:10px;margin-top:12px}
@@ -181,6 +136,12 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <p class="mut sm" id="progResumo">—</p>
   <div class="prog" id="prog"></div>
  </div>
+ <div class="card plan mt">
+   <h2>Plano de hoje</h2>
+   <p class="mut sm" id="planTxt">—</p>
+   <ol id="plan"></ol>
+   <button class="btn acc" data-gera="banco">Fazer uma prova agora</button>
+  </div>
  <input class="search" id="busca" type="search" placeholder="Buscar assunto (ex.: flagrante, crase, nuclear, 2.872)">
  <p class="mut sm">Toque no assunto para abrir o resumo. Marque a caixinha quando terminar de estudar.</p>
  <div id="materia"></div>
@@ -257,6 +218,32 @@ select{min-height:46px;font:16px Barlow,sans-serif;padding:8px 12px;border-radiu
   </div>
  </div>
  <div id="simRun" hidden></div>
+ <div id="evolucao">
+ <h2 class="mt" style="margin-bottom:12px">Sua evolução</h2>
+ <div class="stats">
+  <div class="card stat"><b id="stBest">—</b><span>melhor nota (de 80)</span></div>
+  <div class="card stat"><b id="stAvg">—</b><span>média das últimas 5</span></div>
+  <div class="card stat"><b id="stN">0</b><span>provas feitas</span></div>
+  <div class="card stat"><b id="stAp">—</b><span>provas aprovadas</span></div>
+ </div>
+ <div class="card mt">
+  <h2>Sua evolução</h2>
+  <p class="mut sm">Nota de cada prova completa. A linha tracejada é o mínimo para passar (40 pontos).</p>
+  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Gráfico das notas das provas"></svg></div>
+ </div>
+ 
+ <div class="g2 mt">
+  <div class="card">
+   <h2>Suas melhores provas</h2>
+   <div id="rank"></div>
+  </div>
+  <div class="card">
+   <h2>Aproveitamento por matéria</h2>
+   <p class="mut sm">Soma de todas as provas e treinos. Foque onde a barra está menor.</p>
+   <div class="prog" id="porMat"></div>
+  </div>
+ </div>
+ </div>
 </section>
 
 <style>
@@ -269,79 +256,16 @@ select{min-height:46px;font:16px Barlow,sans-serif;padding:8px 12px;border-radiu
 .medal{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff}
 .empty{padding:20px 0;color:var(--mut)}
 </style>
-<section class="view" id="v-ranking">
- <div class="stats">
-  <div class="card stat"><b id="stBest">—</b><span>melhor nota (de 80)</span></div>
-  <div class="card stat"><b id="stAvg">—</b><span>média das últimas 5</span></div>
-  <div class="card stat"><b id="stN">0</b><span>provas feitas</span></div>
-  <div class="card stat"><b id="stAp">—</b><span>provas aprovadas</span></div>
- </div>
- <div class="card mt">
-  <h2>Sua evolução</h2>
-  <p class="mut sm">Nota de cada prova completa. A linha tracejada é o mínimo para passar (40 pontos).</p>
-  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Gráfico das notas das provas"></svg></div>
- </div>
- <div class="card mt">
-  <h2>Ranking geral dos colegas</h2>
-  <p class="mut sm">Pela melhor nota de cada um em provas completas. Atualiza ao abrir esta aba.</p>
-  <div id="rankGeral"><p class="empty">Carregando…</p></div>
- </div>
- <div class="g2 mt">
-  <div class="card">
-   <h2>Ranking das suas provas</h2>
-   <div id="rank"></div>
-  </div>
-  <div class="card">
-   <h2>Aproveitamento por matéria</h2>
-   <p class="mut sm">Soma de todas as provas e treinos. Foque onde a barra está menor.</p>
-   <div class="prog" id="porMat"></div>
-  </div>
- </div>
-</section>
+
 </main>
 
-<style>
-#auth{position:fixed;inset:0;z-index:50;background:var(--navy);overflow-y:auto;display:grid;place-items:center;padding:20px}
-#auth[hidden]{display:none}
-.abox{width:min(420px,100%);background:var(--card);color:var(--ink);border-radius:18px;padding:24px;box-shadow:0 20px 50px #0008}
-.abox h2{font-size:32px}
-.abox form{display:grid;gap:10px;margin-top:14px}
-.abox form[hidden]{display:none}
-.abox input{min-height:48px;font:16px Barlow,sans-serif;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-.gbtn{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:#1f1f1f;font-weight:600;margin-top:16px}
-.ou{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin:16px 0 0}.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#authMsg{min-height:1.4em;margin:10px 0 0;font-weight:600;font-size:15px}
-</style>
-<div id="auth" hidden>
- <div class="abox">
-  <span class="badge" style="color:var(--sea)"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#0f9e93"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg> GCM Angra · Estudos</span>
-  <h2 style="margin-top:8px">Entre para estudar</h2>
-  <p class="mut sm" style="margin:6px 0 0">Cada pessoa tem sua conta, com progresso, provas e ranking salvos na nuvem.</p>
-  <form id="fLogin">
-   <button type="button" class="gbtn" id="btnGoogle"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.8c-.5-1.4-.8-3-.8-4.8s.3-3.3.8-4.8l-7.8-6C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.2-13.6-10l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Entrar com Google</button>
-   <div class="ou">ou com e-mail</div>
-   <input id="email" type="email" autocomplete="email" placeholder="Seu e-mail" aria-label="E-mail">
-   <input id="senha" type="password" autocomplete="current-password" placeholder="Senha (mínimo 6 caracteres)" aria-label="Senha">
-   <div class="duo"><button class="btn" id="btnEntrar" type="submit">Entrar</button><button class="btn alt" id="btnCriar" type="submit">Criar conta</button></div>
-  </form>
-  <form id="fApelido" hidden>
-   <h3>Escolha seu apelido</h3>
-   <p class="mut sm" style="margin:0">É o nome que aparece no ranking dos colegas.</p>
-   <input id="apelido" maxlength="24" placeholder="Ex.: Rafa GCM" aria-label="Apelido">
-   <button class="btn acc" type="submit">Começar</button>
-  </form>
-  <p id="authMsg" aria-live="polite"></p>
- </div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CRONO=[["2026-11-18","Publicação do edital"],["2026-11-19","Fim do pedido de isenção e da impugnação"],["2026-12-02","Resultado preliminar da isenção"],["2026-12-04","Fim do recurso da isenção"],["2026-12-16","Resultado definitivo da isenção"],["2026-12-21","Último dia de inscrição (e documentos PcD)"],["2026-12-22","Último dia para gerar e pagar o boleto (R$ 133)"],["2026-12-28","Resultado preliminar das inscrições"],["2026-12-30","Fim do recurso das inscrições"],["2027-01-08","Resultado definitivo das inscrições"],["2027-01-15","Divulgação dos locais de prova"],["2027-01-24","PROVA objetiva e redação (13h às 18h; portões fecham 13h)"],["2027-01-25","Gabarito preliminar"],["2027-01-27","Fim do recurso contra o gabarito"],["2027-02-15","Gabarito definitivo e resultado preliminar da objetiva"],["2027-03-02","Resultado definitivo da objetiva"],["2027-03-16","Resultado preliminar da redação"],["2027-03-31","Resultado definitivo da redação"]];
-const PROVA=new Date(2027,0,24);
+let CRONO=[["2026-11-18","Publicação do edital"],["2026-11-19","Fim do pedido de isenção e da impugnação"],["2026-12-02","Resultado preliminar da isenção"],["2026-12-04","Fim do recurso da isenção"],["2026-12-16","Resultado definitivo da isenção"],["2026-12-21","Último dia de inscrição (e documentos PcD)"],["2026-12-22","Último dia para gerar e pagar o boleto (R$ 133)"],["2026-12-28","Resultado preliminar das inscrições"],["2026-12-30","Fim do recurso das inscrições"],["2027-01-08","Resultado definitivo das inscrições"],["2027-01-15","Divulgação dos locais de prova"],["2027-01-24","PROVA objetiva e redação (13h às 18h; portões fecham 13h)"],["2027-01-25","Gabarito preliminar"],["2027-01-27","Fim do recurso contra o gabarito"],["2027-02-15","Gabarito definitivo e resultado preliminar da objetiva"],["2027-03-02","Resultado definitivo da objetiva"],["2027-03-16","Resultado preliminar da redação"],["2027-03-31","Resultado definitivo da redação"]];
+let PROVA=new Date(2027,0,24);
 const BLOCOS=[['pt',10],['rl',5],['adm',10],['const',10],['info',5],['esp',20]];
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const hoje=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
@@ -351,26 +275,8 @@ const hms=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floo
 
 let M=null,Q=[],DISC={},TOP={};
 let S={done:{},wrong:{},hist:[],ts:0};
-const SB_URL='https://cnnhyqsplsxsfbjnldew.supabase.co',SB_KEY='sb_publishable_o-swEH13-RUUKMTQAuCs4g_h8-_ezR4';
-let sb=null,UID=null,APELIDO='';
-const LK=()=>'gcmAngra:'+(UID||'anon');
-function lerLocal(){try{const l=JSON.parse(localStorage.getItem(LK())||'null');if(l&&l.done)return l}catch(e){}return null}
-let saveT=null,salvando=false,pendente=false;
-function setSync(t){const el=document.getElementById('sync');if(el)el.textContent=t}
-function save(){
- S.ts=Date.now();
- try{localStorage.setItem(LK(),JSON.stringify(S))}catch(e){}
- clearTimeout(saveT);saveT=setTimeout(enviar,900);
-}
-async function enviar(){
- if(!sb||!UID)return;
- if(salvando){pendente=true;return}
- salvando=true;
- const {error}=await sb.from('progresso').upsert({user_id:UID,dados:S,atualizado_em:new Date().toISOString()});
- salvando=false;
- setSync((APELIDO?APELIDO+' · ':'')+(error?'sem internet: salvo no aparelho':'progresso salvo na nuvem'));
- if(pendente){pendente=false;enviar()}
-}
+try{const l=JSON.parse(localStorage.getItem('gcmAngra')||'null');if(l&&l.done)S=l}catch(e){}
+function save(){S.ts=Date.now();try{localStorage.setItem('gcmAngra',JSON.stringify(S))}catch(e){}}
 
 function header(){
  const h=hoje(),n=dd(h,PROVA);
@@ -379,7 +285,7 @@ function header(){
  const nx=CRONO.find(c=>pd(c[0])>=h);
  if(nx){const k=dd(h,pd(nx[0]));$('#prox').innerHTML='Próximo prazo: <strong>'+esc(nx[1])+'</strong> — '+esc(fmt(pd(nx[0])))+(k===0?' (hoje!)':k===1?' (amanhã)':' (em '+k+' dias)')}
  else $('#prox').textContent='Acompanhe as próximas etapas no site do IDIB.';
- $('#crono').innerHTML=CRONO.map(c=>{const d=pd(c[0]);const cl=d<h?'past':(c===nx?'nx':'');return '<li class="'+cl+'"><time>'+esc(fmt(d))+'</time><span>'+esc(c[1])+'</span></li>'}).join('');
+ if($('#crono'))$('#crono').innerHTML=CRONO.map(c=>{const d=pd(c[0]);const cl=d<h?'past':(c===nx?'nx':'');return '<li class="'+cl+'"><time>'+esc(fmt(d))+'</time><span>'+esc(c[1])+'</span></li>'}).join('');
 }
 const topicsAll=()=>M.disciplinas.flatMap(d=>d.topicos.map(t=>TOP[t.id]));
 
@@ -421,14 +327,6 @@ function setDone(id,v){if(v)S.done[id]=Date.now();else delete S.done[id];save();
 /* ---------- Ranking ---------- */
 const provas=()=>S.hist.filter(h=>h.oficial&&h.pts!=null);
 function aprovado(h){if(!h.por)return h.pts>=40;const g=k=>(h.por[k]?.a)||0;return h.pts>=40&&g('pt')>=1&&g('rl')>=1&&g('info')>=1&&(g('adm')+g('const'))>=1&&g('esp')>=1}
-async function rankGeral(){
- const box=$('#rankGeral');if(!sb||!UID){box.innerHTML='<p class="empty">Entre na sua conta para ver o ranking.</p>';return}
- const {data,error}=await sb.rpc('ranking_geral');
- if(error){box.innerHTML='<p class="empty">Não consegui carregar o ranking agora.</p>';return}
- if(!data||!data.length){box.innerHTML='<p class="empty">Ninguém fez prova completa ainda. Seja o primeiro!</p>';return}
- const cores=['#d4a017','#9aa5b1','#b87333'];
- box.innerHTML='<table><thead><tr><th>#</th><th>Colega</th><th class="n">Melhor</th><th class="n">Média</th><th class="n">Provas</th></tr></thead><tbody>'+data.map((r,i)=>'<tr'+(r.sou_eu?' style="background:color-mix(in srgb,var(--sea) 12%,transparent);font-weight:600"':'')+'><td class="pos">'+(i<3?'<span class="medal" style="background:'+cores[i]+'">'+(i+1)+'</span>':(i+1))+'</td><td>'+esc(r.apelido)+(r.sou_eu?' (você)':'')+'</td><td class="n"><b>'+esc(r.melhor)+'</b></td><td class="n">'+esc(String(r.media).replace('.',','))+'</td><td class="n">'+esc(r.total)+'</td></tr>').join('')+'</tbody></table>';
-}
 function renderRanking(){
  const P=provas();
  $('#stN').textContent=P.length;
@@ -437,7 +335,7 @@ function renderRanking(){
  $('#stAp').textContent=P.length?P.filter(aprovado).length+'/'+P.length:'—';
  const ord=P.map((p,i)=>({...p,n:i+1})).sort((a,b)=>b.pts-a.pts||(a.dur||1e9)-(b.dur||1e9));
  const cores=['#d4a017','#9aa5b1','#b87333'];
- $('#rank').innerHTML=ord.length?'<table><thead><tr><th>#</th><th>Prova</th><th class="n">Nota</th><th class="n">Tempo</th></tr></thead><tbody>'+ord.slice(0,15).map((p,i)=>'<tr><td class="pos">'+(i<3?'<span class="medal" style="background:'+cores[i]+'">'+(i+1)+'</span>':(i+1))+'</td><td>Prova '+p.n+(p.ia?' (IA)':'')+'<br><span class="mut sm">'+esc(p.data)+' · '+(aprovado(p)?'aprovado':'reprovado')+'</span></td><td class="n"><b>'+esc(p.pts)+'</b>/80</td><td class="n">'+(p.dur?esc(hms(p.dur)):'—')+'</td></tr>').join('')+'</tbody></table>':'<p class="empty">Faça sua primeira prova completa na aba Simulados para entrar no ranking.</p>';
+ $('#rank').innerHTML=ord.length?'<table><thead><tr><th>#</th><th>Prova</th><th class="n">Nota</th><th class="n">Tempo</th></tr></thead><tbody>'+ord.slice(0,15).map((p,i)=>'<tr><td class="pos">'+(i<3?'<span class="medal" style="background:'+cores[i]+'">'+(i+1)+'</span>':(i+1))+'</td><td>Prova '+p.n+(p.ia?' (IA)':'')+'<br><span class="mut sm">'+esc(p.data)+' · '+(aprovado(p)?'aprovado':'reprovado')+'</span></td><td class="n"><b>'+esc(p.pts)+'</b>/80</td><td class="n">'+(p.dur?esc(hms(p.dur)):'—')+'</td></tr>').join('')+'</tbody></table>':'<p class="empty">Faça sua primeira prova completa para ver suas notas aqui.</p>';
  const tot={};S.hist.forEach(h=>{if(!h.por)return;Object.entries(h.por).forEach(([k,v])=>{tot[k]=tot[k]||{a:0,t:0};tot[k].a+=v.a;tot[k].t+=v.t})});
  const ds=M.disciplinas.filter(d=>tot[d.id]);
  $('#porMat').innerHTML=ds.length?ds.map(d=>{const v=tot[d.id],p=Math.round(v.a/v.t*100);return '<div class="row"><span>'+esc(d.nome)+'</span><span class="mut">'+p+'% · '+v.a+'/'+v.t+'</span><div class="bar"><i style="width:'+p+'%;background:'+(p>=70?'var(--ok)':p>=50?'#e0a100':'var(--bad)')+'"></i></div></div>'}).join(''):'<p class="empty">Ainda sem dados. Faça um simulado.</p>';
@@ -468,7 +366,7 @@ let R=null,tick=null;
 function start(qs,modo,naHora,oficial,ia){
  if(!qs.length){$('#genMsg').textContent='Não há questões para esse filtro ainda.';return}
  R={qs:qs.map(q=>({...q,ord:shuf([0,1,2,3,4]),ans:null})),i:0,modo,naHora,oficial,ia:!!ia,t0:Date.now()};
- $('#simSetup').hidden=true;$('#simRun').hidden=false;location.hash='simulados';drawQ();
+ $('#simSetup').hidden=true;$('#evolucao').hidden=true;$('#simRun').hidden=false;location.hash='simulados';drawQ();
  clearInterval(tick);tick=setInterval(()=>{const c=document.getElementById('clock');if(c&&R)c.textContent=hms((Date.now()-R.t0)/1000)},1000);
 }
 const certa=q=>q.ans!=null&&q.ord[q.ans]===q.c;
@@ -493,7 +391,7 @@ function finish(){
  const antes=provas();const recorde=R.oficial&&(!antes.length||pts>Math.max(...antes.map(p=>p.pts)));
  const rec={data:fmt(new Date()),ts:Date.now(),modo:R.modo,ac,tot:qs.length,pts,oficial:R.oficial,ia:R.ia,por,dur};
  S.hist.push(rec);S.hist=S.hist.slice(-80);save();renderRanking();
- if(R.oficial&&sb&&UID)sb.from('provas').insert({pts,acertos:ac,dur,ia:!!R.ia,por}).then(({error})=>{if(error)console.warn(error)});
+
  const nomes=Object.fromEntries(M.disciplinas.map(d=>[d.id,d.nome]));
  let h='<div class="card"><p class="mut sm" style="margin:0">'+esc(R.modo)+' · '+esc(hms(dur))+'</p>';
  if(pts!=null){
@@ -501,13 +399,13 @@ function finish(){
   [['pt','Português'],['rl','Raciocínio'],['info','Informática']].forEach(([k,n])=>{if(g(k)<1)falhas.push('zero em '+n)});
   if(g('adm')+g('const')<1)falhas.push('zero em Direito');if(g('esp')<1)falhas.push('zero nos Específicos');
   const pos=provas().slice().sort((a,b)=>b.pts-a.pts).findIndex(p=>p===rec)+1;
-  h+='<p class="big" style="margin:8px 0 0">'+pts+'<span class="mut" style="font-size:24px"> / 80 pontos</span></p><p style="margin:4px 0">'+ac+' de 60 questões certas · '+(recorde?'<b style="color:var(--acc)">Novo recorde!</b> ':'')+'#'+pos+' no seu ranking</p>';
+  h+='<p class="big" style="margin:8px 0 0">'+pts+'<span class="mut" style="font-size:24px"> / 80 pontos</span></p><p style="margin:4px 0">'+ac+' de 60 questões certas · '+(recorde?'<b style="color:var(--acc)">Novo recorde!</b> ':'')+'sua '+pos+'ª melhor prova</p>';
   h+=falhas.length?'<div class="verd no">Reprovado nesta prova: '+esc(falhas.join(', '))+'.</div>':'<div class="verd ok">Aprovado na objetiva! Agora é subir a nota para ficar entre os 200.</div>';
  }else h+='<h2 style="margin-top:6px">'+ac+' de '+qs.length+' certas ('+Math.round(ac/qs.length*100)+'%)</h2>';
  h+='<div class="res">'+Object.entries(por).map(([k,v])=>'<div class="card"><b>'+esc(nomes[k]||k)+'</b><br>'+v.a+'/'+v.t+(k==='esp'&&pts!=null?' · '+v.a*2+' pts':'')+'</div>').join('')+'</div>';
  const err=qs.filter(q=>!certa(q));
  if(err.length)h+='<h3>Revise o que errou ('+err.length+')</h3><div class="rev">'+err.map(q=>'<details><summary>'+esc(q.q)+'</summary><p><b>Certa:</b> '+esc(q.o[q.c])+(q.ans!=null?'<br><b>Você marcou:</b> '+esc(q.o[q.ord[q.ans]]):'<br><b>Em branco</b>')+'</p><div class="exp">'+esc(q.e)+'</div><button class="btn alt" data-go="'+esc(q.t)+'">Ver resumo do assunto</button></details>').join('')+'</div>';
- h+='<div class="nav2"><button class="btn alt" id="qNovo">Voltar</button><button class="btn" data-ver="ranking">Ver ranking</button><button class="btn acc" data-gera="banco">Gerar outra prova</button></div></div>';
+ h+='<div class="nav2"><button class="btn alt" id="qNovo">Voltar</button><button class="btn" id="qEvo">Ver minha evolução</button><button class="btn acc" data-gera="banco">Gerar outra prova</button></div></div>';
  $('#simRun').innerHTML=h;R=null;window.scrollTo({top:document.querySelector('nav.tabs').offsetTop});
 }
 function provaBanco(){return BLOCOS.flatMap(([d,n])=>take(Q.filter(q=>discOf(q)===d),n))}
@@ -555,12 +453,12 @@ async function provaIA(){
 }
 
 /* ---------- Navegação ---------- */
-const VIEWS=['atualizacoes','estudo','simulados','ranking'];
+const VIEWS=['estudo','simulados'];
 function route(){
- const v=(location.hash||'#atualizacoes').slice(1);const ok=VIEWS.includes(v)?v:'atualizacoes';
+ const v=(location.hash||'#estudo').slice(1);const ok=VIEWS.includes(v)?v:'estudo';
  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(ok==='ranking'){requestAnimationFrame(drawChart);rankGeral()}
+ if(ok==='simulados')requestAnimationFrame(drawChart);
 }
 window.addEventListener('hashchange',route);
 function goTopic(id){const t=TOP[id];if(!t)return;location.hash='estudo';$('#busca').value='';renderMateria();const det=document.querySelector('details[data-d="'+t.d.id+'"]');if(det)det.open=true;const el=document.getElementById('t-'+id);if(el){el.classList.add('open');el.scrollIntoView({block:'start'})}}
@@ -579,8 +477,9 @@ document.addEventListener('click',e=>{
  if(ds.a!=null&&R){const q=R.qs[R.i];if(R.naHora&&q.ans!=null)return;q.ans=+ds.a;drawQ();return}
  if(b.id==='qNext'&&R){if(R.i<R.qs.length-1){R.i++;drawQ()}else{const vaz=R.qs.filter(q=>q.ans==null).length;if(vaz&&!b.dataset.conf){b.dataset.conf=1;b.textContent=vaz+' em branco. Entregar mesmo assim?';return}finish()}return}
  if(b.id==='qPrev'&&R){if(R.i>0){R.i--;drawQ()}return}
- if(b.id==='qSair'){if(R&&!b.dataset.conf&&R.qs.some(q=>q.ans!=null)){b.dataset.conf=1;b.textContent='Sair sem salvar?';return}clearInterval(tick);R=null;$('#simRun').hidden=true;$('#simSetup').hidden=false;return}
- if(b.id==='qNovo'){$('#simRun').hidden=true;$('#simSetup').hidden=false;return}
+ if(b.id==='qSair'){if(R&&!b.dataset.conf&&R.qs.some(q=>q.ans!=null)){b.dataset.conf=1;b.textContent='Sair sem salvar?';return}clearInterval(tick);R=null;$('#simRun').hidden=true;$('#simSetup').hidden=false;$('#evolucao').hidden=false;requestAnimationFrame(drawChart);return}
+ if(b.id==='qEvo'){$('#simRun').hidden=true;$('#simSetup').hidden=false;$('#evolucao').hidden=false;requestAnimationFrame(drawChart);$('#evolucao').scrollIntoView();return}
+ if(b.id==='qNovo'){$('#simRun').hidden=true;$('#simSetup').hidden=false;$('#evolucao').hidden=false;requestAnimationFrame(drawChart);return}
  if(b.id==='btnDisc'){const t=$('#selTop').value,d=$('#selDisc').value;const p=Q.filter(q=>t?q.t===t:(!d||discOf(q)===d));start(take(p,t?15:20),t?'Treino: '+TOP[t].t:(d?'Treino: '+DISC[d].nome:'Treino geral'),$('#optNaHora').checked,false);return}
 });
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.chk;if(c)setDone(c,e.target.checked)});
@@ -588,56 +487,19 @@ $('#busca').addEventListener('input',renderMateria);
 
 function renderAll(){renderPlano();renderProg();renderMateria();renderRanking()}
 header();route();
-const pronto=fetch('materia.json').then(r=>r.json()).then(j=>{
+fetch('prazos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(p=>{if(p&&Array.isArray(p.itens)&&p.itens.length){CRONO=p.itens;if(p.prova)PROVA=pd(p.prova);header()}}).catch(()=>{});
+const pronto=fetch('materia.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
  M=j;M.disciplinas.forEach(d=>{DISC[d.id]=d;d.topicos.forEach(t=>TOP[t.id]={...t,d})});
  Q=j.questoes.map((q,i)=>({...q,k:'q'+i}));
  fillSel();
 }).catch(()=>{$('#planTxt').textContent='Não consegui carregar a matéria. Recarregue a página.'});
 
-/* ---------- Login (Supabase) ---------- */
-const AUTH=$('#auth');
-function telaLogin(show){AUTH.hidden=!show;document.body.style.overflow=show?'hidden':''}
-function authMsg(t,ok){const m=$('#authMsg');m.textContent=t||'';m.style.color=ok?'var(--ok)':'var(--bad)'}
-const traduz=m=>{m=String(m||'');if(/Invalid login/i.test(m))return 'E-mail ou senha incorretos.';if(/already registered|already been registered/i.test(m))return 'Esse e-mail já tem conta. Use "Entrar".';if(/at least 6/i.test(m))return 'A senha precisa ter pelo menos 6 caracteres.';if(/Email not confirmed/i.test(m))return 'Confirme seu e-mail pelo link que enviamos e depois entre.';if(/provider is not enabled|Unsupported provider/i.test(m))return 'O login com Google ainda não foi ativado. Use e-mail e senha por enquanto.';if(/rate limit/i.test(m))return 'Muitas tentativas. Espere um pouco e tente de novo.';return 'Não deu certo: '+m};
-async function entrar(user){
- UID=user.id;await pronto;
- const loc=lerLocal();if(loc)S=loc;else S={done:{},wrong:{},hist:[],ts:0};
- const [{data:perf},{data:prog}]=await Promise.all([sb.from('perfis').select('apelido').eq('id',UID).maybeSingle(),sb.from('progresso').select('dados').eq('user_id',UID).maybeSingle()]);
- if(prog&&prog.dados&&(prog.dados.ts||0)>(S.ts||0)){const r=prog.dados;S={done:r.done||{},wrong:r.wrong||{},hist:Array.isArray(r.hist)?r.hist:[],ts:r.ts||0};try{localStorage.setItem(LK(),JSON.stringify(S))}catch(e){}}
- else if(S.ts&&(!prog||(prog.dados?.ts||0)<S.ts))enviar();
- renderAll();route();
- if(perf&&perf.apelido){APELIDO=perf.apelido;telaLogin(false);setSync(APELIDO+' · progresso salvo na nuvem')}
- else{const nm=(user.user_metadata&&(user.user_metadata.full_name||user.user_metadata.name))||'';$('#apelido').value=String(nm).split(' ')[0].slice(0,24);$('#fLogin').hidden=true;$('#fApelido').hidden=false;telaLogin(true)}
- $('#btnSair').hidden=false;
+pronto.then(()=>{if(M){renderAll();route()}});
+if('serviceWorker' in navigator){
+ const tinha=!!navigator.serviceWorker.controller;let recarregou=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&!recarregou&&!R){recarregou=true;location.reload()}});
+ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{}));
 }
-async function initAuth(){
- if(!window.supabase){telaLogin(true);authMsg('Sem conexão com o servidor. Verifique a internet e recarregue.');return}
- sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
- sb.from('novidades').select('dados').eq('id',1).maybeSingle().then(({data})=>renderNews(data?data.dados:null));
- const {data:{session}}=await sb.auth.getSession();
- if(session)entrar(session.user);else{telaLogin(true);setSync('Entre para salvar seu progresso')}
- sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_IN'&&s&&s.user.id!==UID)entrar(s.user);if(ev==='SIGNED_OUT'){UID=null;APELIDO='';S={done:{},wrong:{},hist:[],ts:0};renderAll();$('#btnSair').hidden=true;$('#fLogin').hidden=false;$('#fApelido').hidden=true;telaLogin(true)}});
-}
-$('#btnGoogle').addEventListener('click',async()=>{authMsg('');const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)authMsg(traduz(error.message))});
-$('#fLogin').addEventListener('submit',async e=>{
- e.preventDefault();const email=$('#email').value.trim(),senha=$('#senha').value,criar=e.submitter&&e.submitter.id==='btnCriar';
- if(!email||!senha){authMsg('Preencha e-mail e senha.');return}
- authMsg(criar?'Criando sua conta…':'Entrando…',true);
- const r=criar?await sb.auth.signUp({email,password:senha,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email,password:senha});
- if(r.error){authMsg(traduz(r.error.message));return}
- if(criar&&!r.data.session){authMsg('Conta criada! Abra o e-mail de confirmação e depois entre aqui.',true);return}
- authMsg('');
-});
-$('#fApelido').addEventListener('submit',async e=>{
- e.preventDefault();const a=$('#apelido').value.trim();
- if(a.length<2){authMsg('O apelido precisa ter pelo menos 2 letras.');return}
- const {error}=await sb.from('perfis').upsert({id:UID,apelido:a});
- if(error){authMsg(traduz(error.message));return}
- APELIDO=a;telaLogin(false);setSync(APELIDO+' · progresso salvo na nuvem');authMsg('');
-});
-$('#btnSair').addEventListener('click',()=>sb&&sb.auth.signOut());
-initAuth();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body>
